@@ -5,6 +5,10 @@
 configuration {
     modi: "drun,run";
     font: "JetBrainsMono Nerd Font 12";
+
+    // Display application icons
+    show-icons: true;
+    icon-theme: "Papirus";
 }
 
 // Shared color palette
@@ -33,29 +37,48 @@ mainbox {
 // Search input
 inputbar {
     background-color: @bg-alt;
-    padding: 8px;
-    border-radius: 6px;
-    children: [prompt, entry];
+    border-radius: 8px;
+    padding: 10px;
+
+    children: [ entry ];
 }
 
-prompt { text-color: @accent; }
 entry { text-color: @fg; }
 
-// Application list
+
+// Application list 
 listview {
     background-color: @bg;
     lines: 8;
     margin: 10px 0 0 0;
+    spacing: 4px;
 }
 
-element {
-    padding: 6px;
-    background-color: @bg;
+// Normal application rows
+element normal.normal,
+element alternate.normal {
+    padding: 8px;
+    background-color: @bg-alt;
     text-color: @fg;
+    border-radius: 5px;
 }
 
-// Highlight the selected application
-element selected {
+// Selected application
+element selected.normal {
     background-color: @accent;
     text-color: @bg;
+    border-radius: 5px;
 }
+
+// Application names
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+}
+
+// Application icons
+element-icon {
+    background-color: transparent;
+    size: 28px;
+}
+
