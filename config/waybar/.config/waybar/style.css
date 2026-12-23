@@ -106,6 +106,11 @@ window#waybar {
     padding-right: 14px;
 }
 
+/* The cup is wider than its text cell and the moon is not. This centers
+   both and keeps the pill the same width when toggled. */
+#idle_inhibitor.activated   { padding: 0 18px 0 11px; }
+#idle_inhibitor.deactivated { padding: 0 15px 0 14px; }
+
 /* These classes come from "states" in config.jsonc */
 #battery.warning  { color: @yellow; }
 #battery.critical { color: @red; }
