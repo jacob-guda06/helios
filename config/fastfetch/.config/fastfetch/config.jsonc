@@ -4,10 +4,12 @@
   "logo": {
     "source": "arch",
     "color": { "1": "38;2;224;175;104", "2": "38;2;235;219;178" },
-    "padding": { "top": 1, "left": 2, "right": 8 }
+    "padding": { "top": 1, "left": 2, "right": 4 }
   },
 
   "display": {
+    // Cut long lines off in narrow windows instead of breaking the logo
+    "disableLinewrap": true,
     // Labels are written by hand below (icon + name), padded to one width
     "key": { "type": "string", "width": 18 },
     "separator": "  ",
@@ -44,8 +46,9 @@
 
     // ---- Hardware ----
     { "type": "custom", "format": "{#38;2;224;175;104}┌─ Hardware{#}" },
-    { "type": "cpu",     "key": "│ \uf2db  CPU" },
-    { "type": "gpu",     "key": "│ \uf108  GPU" },
+    // CPU and GPU show only the name, to fit half-screen windows
+    { "type": "cpu",     "key": "│ \uf2db  CPU", "format": "{name}" },
+    { "type": "gpu",     "key": "│ \uf108  GPU", "format": "{vendor} {name} [{type}]" },
     { "type": "memory",  "key": "│ \uf1c0  Memory" },
     { "type": "disk",    "key": "│ \uf0a0  Disk {1}" },
     { "type": "battery", "key": "│ \uf240  Battery" },

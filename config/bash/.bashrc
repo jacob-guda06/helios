@@ -19,5 +19,10 @@ PS1='[\u@\h \W]\$ '
 command -v starship > /dev/null && eval "$(starship init bash)"
 
 # ---------- Welcome ----------
-# Show system information in each new terminal.
-fastfetch
+# Show system information in each new terminal, without the logo if the
+# window is too narrow for both.
+if (( $(tput cols) < 96 )); then
+    fastfetch --logo none
+else
+    fastfetch
+fi
