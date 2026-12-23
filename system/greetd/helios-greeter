@@ -20,10 +20,17 @@ if [[ "$TERM" == "linux" ]]; then
 fi
 
 # Every line has the same width, so centering keeps the letters aligned.
-banner=' _  _ ___ _    ___ ___  ___ 
-| || | __| |  |_ _/ _ \/ __|
-| __ | _|| |__ | | (_) \__ \
-|_||_|___|____|___\___/|___/'
+banner='██╗  ██╗███████╗██╗     ██╗ ██████╗ ███████╗
+██║  ██║██╔════╝██║     ██║██╔═══██╗██╔════╝
+███████║█████╗  ██║     ██║██║   ██║███████╗
+██╔══██║██╔══╝  ██║     ██║██║   ██║╚════██║
+██║  ██║███████╗███████╗██║╚██████╔╝███████║
+╚═╝  ╚═╝╚══════╝╚══════╝╚═╝ ╚═════╝ ╚══════╝'
+
+# Amber letters with a darker edge, which gives them depth.
+face=$'\e[33m' edge=$'\e[90m'
+# Alternation instead of [...] also works when no UTF-8 locale is set.
+banner="$(sed -E "s/█/$face&/g; s/╗|╔|╝|╚|═|║/$edge&/g" <<< "$banner")"
 
 tuigreet \
     --cmd start-hyprland \
