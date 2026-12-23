@@ -70,7 +70,7 @@ Contains scripts for automating installation and deployment.
 |---|---|
 | install-packages.sh | Installs packages from both manifests |
 | install-dotfiles.sh | Deploys configurations using GNU Stow |
-| install-greeter.sh | Installs the login screen (optional, needs sudo) |
+| install-greeter.sh | Installs the login screen and unlocks the keyring at login (optional, needs sudo) |
 | setup.sh | Runs the installation scripts in sequence |
 
 The scripts include basic checks and confirmation prompts before making changes.
