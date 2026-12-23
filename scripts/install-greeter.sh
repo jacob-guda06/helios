@@ -3,7 +3,8 @@
 # Helios login screen installer.
 # Copies the greetd configuration into system directories, so it needs root:
 #   sudo ./scripts/install-greeter.sh
-# It does not restart greetd, because that would end the current session.
+# greetd only reads its configuration when it starts. This script does not restart
+# it, because that would end the current session, so a reboot is needed.
 
 set -euo pipefail
 
@@ -32,5 +33,5 @@ fi
 install -Dm755 "$SOURCE_DIR/helios-greeter" /usr/local/bin/helios-greeter
 install -Dm644 "$SOURCE_DIR/config.toml" "$CONFIG"
 
-echo "Installed. The new login screen appears after the next logout or reboot."
-echo "To undo: sudo mv $BACKUP $CONFIG"
+echo "Installed. Reboot to see the new login screen; logging out is not enough."
+echo "To undo: sudo mv $BACKUP $CONFIG, then reboot."
