@@ -52,6 +52,8 @@
     "format-muted": "\uf026  muted",
     "format-icons": { "default": ["\uf026", "\uf027", "\uf028"] },
     "scroll-step": 5,
+    // The dropdown shows the details, and a tooltip would cover it
+    "tooltip": false,
     "on-click": "~/.config/rofi/volume.sh",
     "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "on-click-right": "pavucontrol"
