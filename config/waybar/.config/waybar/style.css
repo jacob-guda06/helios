@@ -70,6 +70,10 @@ window#waybar {
 #pulseaudio,
 #cpu,
 #memory,
+#mpris,
+#bluetooth,
+#idle_inhibitor,
+#custom-power,
 #tray {
     padding: 0 11px;
     margin: 5px 3px;
@@ -84,6 +88,24 @@ window#waybar {
     font-weight: 600;
 }
 
+/* Dimmed while inactive, amber while active */
+#mpris.paused,
+#bluetooth.off,
+#bluetooth.disabled,
+#idle_inhibitor.deactivated { color: @muted; }
+
+#mpris.playing,
+#bluetooth.connected,
+#idle_inhibitor.activated { color: @accent; }
+
+/* Extra right margin matches the gap beside the workspaces. The right
+   padding balances the icon, which is wider than its text cell. */
+#custom-power {
+    color: @red;
+    margin-right: 10px;
+    padding-right: 14px;
+}
+
 /* These classes come from "states" in config.jsonc */
 #battery.warning  { color: @yellow; }
 #battery.critical { color: @red; }
@@ -91,6 +113,10 @@ window#waybar {
 /* Slightly lighter pill when hovering things you can click */
 #network:hover,
 #pulseaudio:hover,
-#battery:hover {
+#battery:hover,
+#mpris:hover,
+#bluetooth:hover,
+#idle_inhibitor:hover,
+#custom-power:hover {
     background: alpha(@bg_hover, 0.8);
 }

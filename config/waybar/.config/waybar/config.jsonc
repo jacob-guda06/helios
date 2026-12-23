@@ -6,14 +6,24 @@
   "height": 42,
   "margin": "8px 12px 0px 12px",
 
-  "modules-left":   ["hyprland/workspaces"],
+  "modules-left":   ["hyprland/workspaces", "mpris"],
   "modules-center": ["clock"],
-  "modules-right":  ["pulseaudio", "network", "cpu", "memory", "battery", "tray"],
+  "modules-right":  ["pulseaudio", "network", "bluetooth", "cpu", "memory", "battery", "tray", "idle_inhibitor", "custom/power"],
 
   // Click a number to jump to that workspace (default behavior)
   "hyprland/workspaces": {
     "format": "{name}",
     "on-click": "activate"
+  },
+
+  // Now playing; hidden when no player is open
+  // Left: play/pause | Middle: previous | Right: next
+  "mpris": {
+    "format": "{status_icon}  {dynamic}",
+    "dynamic-order": ["title", "artist"],
+    "dynamic-separator": " - ",
+    "dynamic-len": 40,
+    "status-icons": { "playing": "\uf001", "paused": "\uf04c", "stopped": "\uf04d" }
   },
 
   // Hover shows a calendar
@@ -42,6 +52,19 @@
     "on-click": "kitty -e nmtui"
   },
 
+  // Left: turn on/off | Right: bluetoothctl, for pairing and connecting
+  "bluetooth": {
+    "format": "\uf293",
+    "format-off": "\uf294",
+    "format-disabled": "\uf294",
+    "format-connected": "\uf293  {num_connections}",
+    "tooltip-format": "Bluetooth {status}",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "rfkill toggle bluetooth",
+    "on-click-right": "kitty -e bluetoothctl"
+  },
+
   // Click: system monitor
   "cpu": {
     "format": "\uf2db  {usage}%",
@@ -50,7 +73,7 @@
   },
 
   "memory": {
-    "format": "\uf538  {percentage}%",
+    "format": "\uefc5  {percentage}%",
     "interval": 5,
     "on-click": "kitty -e btop"
   },
@@ -62,5 +85,20 @@
     "states": { "warning": 30, "critical": 15 }
   },
 
-  "tray": { "spacing": 10 }
+  "tray": { "spacing": 10 },
+
+  // Click: keep the screen awake (pauses the hypridle timers)
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": { "activated": "\uf0f4", "deactivated": "\uf186" },
+    "tooltip-format-activated": "Keep awake: on",
+    "tooltip-format-deactivated": "Keep awake: off"
+  },
+
+  // Click: open the Rofi power menu
+  "custom/power": {
+    "format": "\uf011",
+    "tooltip-format": "Power menu",
+    "on-click": "~/.config/rofi/powermenu.sh"
+  }
 }
