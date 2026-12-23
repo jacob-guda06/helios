@@ -113,7 +113,7 @@ do
   vim.opt.nu = true
   vim.o.relativenumber = true
 
-  vim.api.nvim_set_hl(0, "MyRelLine", { fg = "#B19870" }) -- lighter/brighter color for relative numbers
+  vim.api.nvim_set_hl(0, 'MyRelLine', { fg = '#B19870' }) -- lighter/brighter color for relative numbers
 
   vim.o.statuscolumn = "%s %-3{v:lnum} %#MyRelLine#%-1{v:relnum > 0 ? v:relnum : ''} "
 
@@ -432,7 +432,7 @@ do
   ---@diagnostic disable-next-line: missing-fields
   require('gruvbox').setup {
     italic = {
-    comments = false,
+      comments = false,
     },
   }
 
@@ -741,7 +741,10 @@ do
   local servers = {
     -- clangd = {},
     -- gopls = {},
-    -- pyright = {},
+    pyright = {}, -- Python
+    ruff = {}, -- Python linting and formatting
+    ts_ls = {}, -- JavaScript and TypeScript
+    jdtls = {}, -- Java; installed from the AUR, not Mason
     -- tsc = {},
     --
     -- Some languages (like rust) have entire language plugins that can be useful:
@@ -808,8 +811,11 @@ do
   --
   -- You can press `g?` for help in this menu.
   local ensure_installed = vim.tbl_keys(servers or {})
+  -- Mason's download link for jdtls is broken, so use the AUR package instead.
+  ensure_installed = vim.tbl_filter(function(name) return name ~= 'jdtls' end, ensure_installed)
   vim.list_extend(ensure_installed, {
     -- You can add other tools here that you want Mason to install
+    'prettier',
   })
 
   require('mason-tool-installer').setup { ensure_installed = ensure_installed }
@@ -848,10 +854,11 @@ do
     formatters_by_ft = {
       -- rust = { 'rustfmt' },
       -- Conform can also run multiple formatters sequentially
-      -- python = { "isort", "black" },
+      python = { 'ruff_format' },
       --
       -- You can use 'stop_after_first' to run the first available formatter from the list
-      -- javascript = { "prettierd", "prettier", stop_after_first = true },
+      javascript = { 'prettierd', 'prettier', stop_after_first = true },
+      typescript = { 'prettier' },
     },
   }
 

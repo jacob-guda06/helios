@@ -39,6 +39,7 @@ hyprsunset
 imagemagick
 intel-media-driver
 intel-ucode
+jdk-openjdk
 kitty
 lazygit
 libpulse

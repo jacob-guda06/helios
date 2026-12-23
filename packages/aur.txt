@@ -3,4 +3,5 @@
 # Review package origins before using this list on another system.
 
 google-chrome
+jdtls
 yay
