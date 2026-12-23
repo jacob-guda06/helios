@@ -20,8 +20,10 @@ Each application has its own package directory, preserving the original configur
 
 | Package | Purpose |
 |---|---|
+| bash | Bash shell configuration |
 | dolphin | File manager configuration |
 | fastfetch | System information display |
+| git | Git identity, defaults, and GitHub credential helper |
 | hyprland | Hyprland window manager, modules, and wallpaper configuration |
 | kitty | Terminal emulator configuration |
 | mako | Notification daemon configuration |

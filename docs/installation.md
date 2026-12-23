@@ -69,5 +69,7 @@ After installation, reboot if necessary and verify that the desktop environment 
 
 - Helios is designed for Arch Linux.
 - Existing configuration files may cause GNU Stow conflicts. Review conflicts rather than deleting files blindly.
+- New Arch users usually start with a default `~/.bashrc`, which conflicts with the `bash` package. Move it aside before running the setup script: `mv ~/.bashrc ~/.bashrc.orig`
+- The `git` package contains my name and email. Change them in `config/git/.gitconfig` if you are not me.
 - The package manifests reflect one machine and may require adjustments for different hardware.
 - Review configuration paths and hardware-specific settings before deploying to another system.
