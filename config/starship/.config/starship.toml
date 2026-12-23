@@ -1,0 +1,124 @@
+# Helios Starship configuration (shell prompt).
+# Gruvbox Dark palette with amber accents.
+#
+# First line:  folder, Git branch and changes, language versions, run time
+# Second line: the arrow you type after; red when the last command failed
+
+"$schema" = "https://starship.rs/config-schema.json"
+
+format = """
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_state\
+$git_status\
+$nodejs\
+$python\
+$rust\
+$golang\
+$c\
+$java\
+$lua\
+$cmd_duration\
+$line_break\
+$character"""
+
+palette = "helios"
+
+# ---------- Palette ----------
+[palettes.helios]
+fg = "#ebdbb2"
+muted = "#a89984"
+accent = "#E0AF68"
+green = "#b8bb26"
+red = "#fb4934"
+
+# ---------- Location ----------
+# User and host appear only over SSH or as root.
+[username]
+format = "[$user]($style) "
+style_user = "bold fg"
+style_root = "bold red"
+
+[hostname]
+format = "[@$hostname]($style) "
+style = "muted"
+
+[directory]
+style = "bold accent"
+read_only = " \uf023"
+read_only_style = "red"
+truncation_length = 3
+truncate_to_repo = true
+
+# ---------- Git ----------
+[git_branch]
+format = "[$symbol$branch]($style) "
+symbol = "\ue725 "
+style = "fg"
+
+[git_state]
+style = "bold red"
+
+# +staged  !changed  ?new  -deleted  ↑to push  ↓to pull
+[git_status]
+format = "([$all_status$ahead_behind]($style) )"
+style = "red"
+staged = "[+$count](green) "
+modified = "!$count "
+deleted = "-$count "
+renamed = "\u00bb$count "
+untracked = "?$count "
+conflicted = "=$count "
+stashed = ""
+ahead = "[\u2191$count](accent)"
+behind = "[\u2193$count](accent)"
+diverged = "[\u2191$ahead_count\u2193$behind_count](accent)"
+
+# ---------- Languages ----------
+# Shown only inside projects that use them.
+[nodejs]
+format = "[$symbol$version]($style) "
+symbol = "\ue718 "
+style = "muted"
+
+[python]
+format = "[$symbol$version( $virtualenv)]($style) "
+symbol = "\ue73c "
+style = "muted"
+
+[rust]
+format = "[$symbol$version]($style) "
+symbol = "\ue7a8 "
+style = "muted"
+
+[golang]
+format = "[$symbol$version]($style) "
+symbol = "\ue627 "
+style = "muted"
+
+[c]
+format = "[$symbol$version]($style) "
+symbol = "\ue61e "
+style = "muted"
+
+[java]
+format = "[$symbol$version]($style) "
+symbol = "\ue738 "
+style = "muted"
+
+[lua]
+format = "[$symbol$version]($style) "
+symbol = "\ue620 "
+style = "muted"
+
+# ---------- Command result ----------
+# Shown when a command takes longer than 2 seconds.
+[cmd_duration]
+format = "[took $duration]($style)"
+style = "muted"
+
+[character]
+success_symbol = "[\u276f](bold accent)"
+error_symbol = "[\u276f](bold red)"

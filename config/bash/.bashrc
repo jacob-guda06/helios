@@ -13,8 +13,10 @@ alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 
 # ---------- Prompt ----------
-# [user@host directory]$
+# Starship draws the prompt; its settings are in ~/.config/starship.toml.
+# Without it, fall back to [user@host directory]$
 PS1='[\u@\h \W]\$ '
+command -v starship > /dev/null && eval "$(starship init bash)"
 
 # ---------- Welcome ----------
 # Show system information in each new terminal.

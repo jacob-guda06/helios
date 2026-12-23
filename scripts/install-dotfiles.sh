@@ -23,6 +23,7 @@ PACKAGES=(
     mimeapps
     nvim
     rofi
+    starship
     waybar
     yazi
     zed

@@ -19,7 +19,7 @@ The project contains my application configurations, package manifests, wallpaper
 | Display Server | Wayland |
 | Status Bar | Waybar |
 | Terminal | Kitty |
-| Shell | Bash |
+| Shell | Bash with the Starship prompt |
 | Launcher | Rofi |
 | Notifications | Mako |
 | File Manager | Yazi |

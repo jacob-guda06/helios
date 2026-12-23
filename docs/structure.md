@@ -32,6 +32,7 @@ Each application has its own package directory, preserving the original configur
 | mimeapps | Default application associations |
 | nvim | Neovim configuration |
 | rofi | Application launcher configuration, plus power, clipboard, Wi-Fi, and Bluetooth menus, and the sound and battery panels |
+| starship | Shell prompt configuration |
 | waybar | Status bar configuration and styling |
 | yazi | Terminal file manager configuration and themes |
 | zed | Zed editor configuration |

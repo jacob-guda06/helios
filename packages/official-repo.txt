@@ -77,6 +77,7 @@ slurp
 smartmontools
 sof-firmware
 spotify-launcher
+starship
 stow
 sudo
 tlp
