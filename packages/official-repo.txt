@@ -40,6 +40,7 @@ imagemagick
 intel-media-driver
 intel-ucode
 kitty
+lazygit
 libpulse
 libva-intel-driver
 libvpl
