@@ -105,14 +105,14 @@
     "on-click": "kitty -e btop"
   },
 
-  // Click: battery details and screen brightness
+  // Click: battery details, brightness slider, and power plans
   "battery": {
     "format": "{icon}  {capacity}%",
     "format-charging": "\uf0e7  {capacity}%",
     "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
     "states": { "warning": 30, "critical": 15 },
     "tooltip": false,
-    "on-click": "~/.config/rofi/battery.sh"
+    "on-click": "~/.config/rofi/battery.py"
   },
 
   // Icons from running applications

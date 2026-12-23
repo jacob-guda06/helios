@@ -70,5 +70,10 @@ if (( ${#AUR_PACKAGES[@]} > 0 )); then
     yay -S --needed "${AUR_PACKAGES[@]}"
 fi
 
+# TLP manages power; tlp-pd lets the battery panel switch power plans.
+echo
+echo "Enabling power management..."
+sudo systemctl enable --now tlp.service tlp-pd.service
+
 echo
 echo "Helios package installation complete."

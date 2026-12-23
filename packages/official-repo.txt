@@ -79,6 +79,7 @@ spotify-launcher
 stow
 sudo
 tlp
+tlp-pd
 tmux
 tree
 tree-sitter-cli
