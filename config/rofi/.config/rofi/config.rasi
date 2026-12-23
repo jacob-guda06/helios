@@ -31,20 +31,20 @@ window {
     border: 2px;
     border-color: @accent;
     border-radius: 8px;
-    width: 480px;
+    width: 600px;
 }
 
 // Content area inside the border
 mainbox {
     background-color: @bg;
-    padding: 12px;
+    padding: 16px;
 }
 
 // ---------- Search box ----------
 inputbar {
     background-color: @bg-alt;
     border-radius: 8px;
-    padding: 10px;
+    padding: 12px;
 
     children: [ entry ];
 }
@@ -55,30 +55,37 @@ entry { text-color: @fg; }
 listview {
     background-color: @bg;
     lines: 8;
-    margin: 10px 0 0 0;
-    spacing: 4px;
+    margin: 12px 0 0 0;
+    spacing: 6px;
+    border: 0;
+    scrollbar: false;
+}
+
+// Space inside every row, and between its icon and text
+element {
+    padding: 10px 12px;
+    spacing: 12px;
+    border-radius: 5px;
 }
 
 // Normal rows
 element normal.normal,
 element alternate.normal {
-    padding: 8px;
     background-color: @bg-alt;
     text-color: @fg;
-    border-radius: 5px;
 }
 
 // Selected row
 element selected.normal {
     background-color: @accent;
     text-color: @bg;
-    border-radius: 5px;
 }
 
 // Row text
 element-text {
     background-color: transparent;
     text-color: inherit;
+    vertical-align: 0.5;
 }
 
 // Row icons
