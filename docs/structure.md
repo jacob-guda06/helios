@@ -21,7 +21,7 @@ Each application has its own package directory, preserving the original configur
 
 | Package | Purpose |
 |---|---|
-| bash | Bash shell configuration |
+| bash | Bash shell and Tab completion configuration |
 | btop | System monitor configuration and theme |
 | dolphin | File manager configuration |
 | fastfetch | System information display |
