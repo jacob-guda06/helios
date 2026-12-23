@@ -1,0 +1,61 @@
+// Helios Rofi configuration.
+// Gruvbox Dark palette with amber accents.
+
+// Application launcher behavior
+configuration {
+    modi: "drun,run";
+    font: "JetBrainsMono Nerd Font 12";
+}
+
+// Shared color palette
+* {
+    bg: #282828;
+    bg-alt: #3c3836;
+    fg: #ebdbb2;
+    accent: #E0AF68;
+}
+
+// Main launcher window
+window {
+    background-color: @bg;
+    border: 2px;
+    border-color: @accent;
+    border-radius: 8px;
+    width: 480px;
+}
+
+// Main content container
+mainbox {
+    background-color: @bg;
+    padding: 12px;
+}
+
+// Search input
+inputbar {
+    background-color: @bg-alt;
+    padding: 8px;
+    border-radius: 6px;
+    children: [prompt, entry];
+}
+
+prompt { text-color: @accent; }
+entry { text-color: @fg; }
+
+// Application list
+listview {
+    background-color: @bg;
+    lines: 8;
+    margin: 10px 0 0 0;
+}
+
+element {
+    padding: 6px;
+    background-color: @bg;
+    text-color: @fg;
+}
+
+// Highlight the selected application
+element selected {
+    background-color: @accent;
+    text-color: @bg;
+}

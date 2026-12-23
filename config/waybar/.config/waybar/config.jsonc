@@ -1,0 +1,66 @@
+// ~/.config/waybar/config.jsonc
+// Icons + click actions.
+{
+  "layer": "top",
+  "position": "top",
+  "height": 42,
+  "margin": "8px 12px 0px 12px",
+
+  "modules-left":   ["hyprland/workspaces"],
+  "modules-center": ["clock"],
+  "modules-right":  ["pulseaudio", "network", "cpu", "memory", "battery", "tray"],
+
+  // Click a number to jump to that workspace (default behavior)
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "on-click": "activate"
+  },
+
+  // Hover shows a calendar
+  "clock": {
+    "format": "\uf017  {:%a %d %b  %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": { "format": { "today": "<b><u>{}</u></b>" } }
+  },
+
+  // Left: mute | Right: mixer | Scroll: volume
+  "pulseaudio": {
+    "format": "{icon}  {volume}%",
+    "format-muted": "\uf026  muted",
+    "format-icons": { "default": ["\uf026", "\uf027", "\uf028"] },
+    "scroll-step": 5,
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-click-right": "pavucontrol"
+  },
+
+  // Click: network manager (text UI)
+  "network": {
+    "format-wifi": "\uf1eb  {essid}",
+    "format-ethernet": "\uf0e8  wired",
+    "format-disconnected": "\uf071  offline",
+    "tooltip-format-wifi": "{ifname}  signal {signalStrength}%",
+    "on-click": "kitty -e nmtui"
+  },
+
+  // Click: system monitor
+  "cpu": {
+    "format": "\uf2db  {usage}%",
+    "interval": 5,
+    "on-click": "kitty -e btop"
+  },
+
+  "memory": {
+    "format": "\uf538  {percentage}%",
+    "interval": 5,
+    "on-click": "kitty -e btop"
+  },
+
+  "battery": {
+    "format": "{icon}  {capacity}%",
+    "format-charging": "\uf0e7  {capacity}%",
+    "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
+    "states": { "warning": 30, "critical": 15 }
+  },
+
+  "tray": { "spacing": 10 }
+}

@@ -1,0 +1,7 @@
+# Helios — AUR / foreign packages
+# Generated using: pacman -Qqem
+# Review package origins before using this list on another system.
+
+google-chrome
+yay
+yay-debug

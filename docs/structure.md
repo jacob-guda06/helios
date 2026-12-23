@@ -1,0 +1,84 @@
+# Helios Project Structure
+
+This document explains how the Helios repository is organized.
+
+## Root Directory
+
+    dotfiles/
+    ├── config/
+    ├── docs/
+    ├── packages/
+    ├── scripts/
+    ├── wallpapers/
+    └── README.md
+
+## config/
+
+Contains application configurations managed through GNU Stow.
+
+Each application has its own package directory, preserving the original configuration paths.
+
+| Package | Purpose |
+|---|---|
+| dolphin | File manager configuration |
+| fastfetch | System information display |
+| hyprland | Hyprland window manager, modules, and wallpaper configuration |
+| kitty | Terminal emulator configuration |
+| mako | Notification daemon configuration |
+| mimeapps | Default application associations |
+| nvim | Neovim configuration |
+| rofi | Application launcher configuration |
+| waybar | Status bar configuration and styling |
+| yazi | Terminal file manager configuration and themes |
+| zed | Zed editor configuration |
+
+## docs/
+
+Contains project documentation.
+
+- README.md — Project overview and introduction.
+- installation.md — Installation instructions.
+- structure.md — Repository organization.
+
+## packages/
+
+Contains package manifests used by the package installer.
+
+| File | Purpose |
+|---|---|
+| official-repo.txt | Explicitly installed official repository packages |
+| aur.txt | Explicitly installed foreign/AUR packages |
+
+These lists are generated from the installed system using pacman queries.
+
+## scripts/
+
+Contains scripts for automating installation and deployment.
+
+| Script | Purpose |
+|---|---|
+| install-packages.sh | Installs packages from both manifests |
+| install-dotfiles.sh | Deploys configurations using GNU Stow |
+| setup.sh | Runs the installation scripts in sequence |
+
+The scripts include basic checks and confirmation prompts before making changes.
+
+## wallpapers/
+
+Contains wallpaper assets used by the Helios desktop environment.
+
+Wallpapers are stored in the repository so configuration paths can reference files tracked alongside the dotfiles.
+
+## Configuration Management
+
+GNU Stow is used to create symbolic links from the repository into the user's home directory.
+
+For example, the Hyprland package contains configuration files under:
+
+    config/hyprland/.config/hypr/
+
+Stowing the package links those files into:
+
+    ~/.config/hypr/
+
+This keeps the repository as the source of truth while allowing applications to use their normal configuration paths.

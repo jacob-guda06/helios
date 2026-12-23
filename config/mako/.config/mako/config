@@ -1,0 +1,39 @@
+# ~/.config/mako/config
+# Helios notification daemon — Gruvbox Dark theme
+
+# Typography
+font=JetBrainsMono Nerd Font 10
+
+# Notification dimensions and spacing
+width=360
+height=120
+outer-margin=8
+margin=8
+padding=12
+
+# Gruvbox Dark colors
+background-color=#282828
+text-color=#ebdbb2
+progress-color=#E0AF68
+
+# Amber border to match the Hyprland active border
+border-size=2
+border-color=#E0AF68
+border-radius=10
+
+# Icons
+icons=1
+max-icon-size=48
+icon-border-radius=6
+
+# Notification behavior
+max-visible=5
+default-timeout=5000
+ignore-timeout=0
+history=1
+max-history=20
+
+# Position and stacking
+anchor=top-right
+layer=top
+sort=-time

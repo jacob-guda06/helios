@@ -1,0 +1,70 @@
+// ~/.config/fastfetch/fancy.jsonc
+// Grouped layout: header + tree line per category. Amber (#E0AF68).
+{
+  "logo": {
+    "source": "arch",
+    "color": { "1": "38;2;224;175;104", "2": "38;2;235;219;178" },
+    "padding": { "top": 2, "left": 2, "right": 8 }
+  },
+
+  "display": {
+    // Labels are written by hand below (icon + name), padded to one width
+    "key": { "type": "string", "width": 18 },
+    "separator": "  ",
+    "color": {
+      "keys": "38;2;224;175;104",
+      "title": "38;2;224;175;104",
+      "output": "38;2;235;219;178"
+    },
+    "percent": {
+      "color": {
+        "green":  "38;2;224;175;104",
+        "yellow": "38;2;250;189;47",
+        "red":    "38;2;251;73;52"
+      }
+    }
+  },
+
+  "modules": [
+    "title",
+    "separator",
+
+    // ---- System ----
+    { "type": "custom", "format": "{#38;2;224;175;104}┌─ System{#}" },
+    { "type": "os",       "key": "│ \uf303  OS" },
+//    { "type": "host",     "key": "│ \uf109  Host" },
+    { "type": "kernel",   "key": "│ \uf17c  Kernel" },
+    { "type": "uptime",   "key": "│ \uf017  Uptime" },
+    { "type": "packages", "key": "│ \uf1b2  Packages" },
+    "break",
+
+    // ---- Desktop ----
+    { "type": "custom", "format": "{#38;2;224;175;104}┌─ Desktop{#}" },
+    { "type": "wm",           "key": "│ \uf2d0  WM" },
+    { "type": "shell",        "key": "│ \uf120  Shell" },
+    { "type": "terminal",     "key": "│ \ue795  Terminal" },
+    { "type": "display",      "key": "│ \uf108  Display" },
+    "break",
+
+    // ---- Hardware ----
+    { "type": "custom", "format": "{#38;2;224;175;104}┌─ Hardware{#}" },
+    { "type": "cpu",     "key": "│ \uf2db  CPU" },
+    { "type": "gpu",     "key": "│ \uf108  GPU" },
+    { "type": "memory",  "key": "│ \uf1c0  Memory" },
+    { "type": "disk",    "key": "│ \uf0a0  Disk {1}" },
+    { "type": "battery", "key": "│ \uf240  Battery" },
+    "break",
+
+    // ---- Network ----
+//    { "type": "custom", "format": "{#38;2;224;175;104}┌─ Network{#}" },
+//    { "type": "localip", "key": "│ \uf0ac  IP" },
+//    { "type": "wifi",    "key": "│ \uf1eb  Wi-Fi" },
+//    "break",
+
+    // Palette strip
+    {
+      "type": "custom",
+      "format": "{#38;2;80;73;69}\u2588\u2588{#38;2;168;153;132}\u2588\u2588{#38;2;224;175;104}\u2588\u2588{#38;2;250;189;47}\u2588\u2588{#38;2;251;73;52}\u2588\u2588{#38;2;184;187;38}\u2588\u2588{#38;2;235;219;178}\u2588\u2588{#}"
+    }
+  ]
+}
