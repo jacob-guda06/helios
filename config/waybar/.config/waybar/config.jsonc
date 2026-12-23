@@ -28,7 +28,7 @@
 
   // Hover shows a calendar | Scroll: change month | Right: back to today
   "clock": {
-    "format": "\uf017  {:%a %d %b  %H:%M}",
+    "format": "\uf017  {:%a %d %b  %I:%M %p}",
     "tooltip-format": "<tt>{calendar}</tt>",
     "calendar": {
       "mode": "month",
