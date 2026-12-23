@@ -1,4 +1,4 @@
-// ~/.config/fastfetch/fancy.jsonc
+// Helios Fastfetch configuration.
 // Grouped layout: header + tree line per category. Amber (#E0AF68).
 {
   "logo": {
@@ -32,7 +32,7 @@
     // ---- System ----
     { "type": "custom", "format": "{#38;2;224;175;104}┌─ System{#}" },
     { "type": "os",       "key": "│ \uf303  OS" },
-//    { "type": "host",     "key": "│ \uf109  Host" },
+    // { "type": "host",     "key": "│ \uf109  Host" },
     { "type": "kernel",   "key": "│ \uf17c  Kernel" },
     { "type": "uptime",   "key": "│ \uf017  Uptime" },
     { "type": "packages", "key": "│ \uf1b2  Packages" },
@@ -55,13 +55,13 @@
     { "type": "battery", "key": "│ \uf240  Battery" },
     "break",
 
-    // ---- Network ----
-//    { "type": "custom", "format": "{#38;2;224;175;104}┌─ Network{#}" },
-//    { "type": "localip", "key": "│ \uf0ac  IP" },
-//    { "type": "wifi",    "key": "│ \uf1eb  Wi-Fi" },
-//    "break",
+    // ---- Network (disabled) ----
+    // { "type": "custom", "format": "{#38;2;224;175;104}┌─ Network{#}" },
+    // { "type": "localip", "key": "│ \uf0ac  IP" },
+    // { "type": "wifi",    "key": "│ \uf1eb  Wi-Fi" },
+    // "break",
 
-    // Palette strip
+    // ---- Color palette strip ----
     {
       "type": "custom",
       "format": "{#38;2;80;73;69}\u2588\u2588{#38;2;168;153;132}\u2588\u2588{#38;2;224;175;104}\u2588\u2588{#38;2;250;189;47}\u2588\u2588{#38;2;251;73;52}\u2588\u2588{#38;2;184;187;38}\u2588\u2588{#38;2;235;219;178}\u2588\u2588{#}"

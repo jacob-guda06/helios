@@ -1,12 +1,21 @@
-#
-# ~/.bashrc
-#
+# Helios Bash configuration.
+# Loaded by every interactive shell.
 
-# If not running interactively, don't do anything
+# Stop here for non-interactive shells, such as scripts.
 [[ $- != *i* ]] && return
 
+# ---------- Environment ----------
+# Programs installed for this user only, such as Zed and Claude Code.
+export PATH="$HOME/.local/bin:$PATH"
+
+# ---------- Aliases ----------
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
+
+# ---------- Prompt ----------
+# [user@host directory]$
 PS1='[\u@\h \W]\$ '
+
+# ---------- Welcome ----------
+# Show system information in each new terminal.
 fastfetch
-export PATH="$HOME/.local/bin:$PATH"

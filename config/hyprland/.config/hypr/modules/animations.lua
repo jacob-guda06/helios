@@ -1,5 +1,5 @@
--- Animation curves define how window transitions accelerate and decelerate.
--- Animation settings below preserve the original Hyprland configuration.
+-- Animation curves and speeds.
+-- Curves define how transitions accelerate; the settings below use them.
 
 hl.config({
     animations = {
@@ -22,7 +22,7 @@ hl.curve("easy", {
     damping   = 24.21279333,
 })
 
--- Global and individual animation speeds.
+-- Global and individual animations. Speed is a duration: lower is faster.
 hl.animation({ leaf = "global",        enabled = true, speed = 10,   bezier = "default" })
 hl.animation({ leaf = "border",        enabled = true, speed = 5.39, bezier = "easeOutQuint" })
 hl.animation({ leaf = "windows",       enabled = true, speed = 4.79, spring = "easy" })

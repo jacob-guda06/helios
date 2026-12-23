@@ -6,6 +6,7 @@
 // To see the default key bindings run `zed: open default keymap`
 // from the command palette.
 [
+  // Optional shortcuts; uncomment to enable them
   {
     "context": "Workspace",
     "bindings": {
@@ -18,6 +19,7 @@
       // "j k": "vim::NormalBefore"
     },
   },
+  // Stop Ctrl+J from toggling the bottom dock
   {
     "context": "Workspace",
     "unbind": {

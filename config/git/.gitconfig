@@ -1,8 +1,16 @@
+# Helios Git configuration.
+
+# Identity shown on commits
 [user]
 	name = jacob-guda06
 	email = jacob.guda06@gmail.com
+
+# New repositories start on "main"
 [init]
 	defaultBranch = main
+
+# Sign in to GitHub through the gh command-line tool.
+# The empty helper line clears any helpers set elsewhere.
 [credential "https://github.com"]
 	helper = 
 	helper = !/usr/bin/gh auth git-credential

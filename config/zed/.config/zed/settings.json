@@ -11,12 +11,12 @@
     // Appearance & Themes
     // -------------------------------------------------------------------------
     "theme": {
-        "mode": "dark", // Follow dark mode by default
+        "mode": "dark", // Always use the dark theme
         "light": "Ayu Light",
         "dark": "Gruvbox Dark",
     },
     "theme_overrides": {
-        // Custom line number colors when using Catppuccin Macchiato
+        // Only applies while the Catppuccin Macchiato theme is selected
         "Catppuccin Macchiato": {
             "editor.line_number": "#5b6078",
             "editor.active_line_number": "#fab387",

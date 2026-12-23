@@ -1,4 +1,5 @@
--- Keyboard and touchpad configuration.
+-- Keyboard, mouse, touchpad, and gesture settings.
+
 hl.config({
     input = {
         kb_layout  = "us",
@@ -7,6 +8,7 @@ hl.config({
         kb_options = "",
         kb_rules   = "",
 
+        -- Focus the window under the pointer.
         follow_mouse = 1,
 
         -- -1.0 to 1.0; zero leaves pointer sensitivity unchanged.

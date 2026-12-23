@@ -1,2 +1,5 @@
+# Helios Yazi theme.
+# The flavor itself is installed in flavors/ and listed in package.toml.
+
 [flavor]
 dark = "gruvbox-dark"

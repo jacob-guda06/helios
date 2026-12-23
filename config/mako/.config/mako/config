@@ -1,5 +1,5 @@
-# ~/.config/mako/config
-# Helios notification daemon — Gruvbox Dark theme
+# Helios Mako configuration (notifications).
+# Gruvbox Dark palette with amber accents.
 
 # Typography
 font=JetBrainsMono Nerd Font 10

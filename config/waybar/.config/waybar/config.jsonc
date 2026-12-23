@@ -1,14 +1,19 @@
-// ~/.config/waybar/config.jsonc
-// Icons + click actions.
+// Helios Waybar configuration.
+// Defines the bar modules and their mouse actions; colors live in style.css.
+// Icons are Nerd Font symbols. Menus are scripts in ~/.config/rofi/.
 {
+  // ---------- Bar ----------
   "layer": "top",
   "position": "top",
   "height": 42,
   "margin": "8px 12px 0px 12px",
 
+  // ---------- Module order ----------
   "modules-left":   ["hyprland/workspaces", "mpris"],
   "modules-center": ["clock"],
   "modules-right":  ["pulseaudio", "network", "bluetooth", "cpu", "memory", "battery", "tray", "idle_inhibitor", "custom/power"],
+
+  // ---------- Left ----------
 
   // Click a number to jump to that workspace (default behavior)
   "hyprland/workspaces": {
@@ -25,6 +30,8 @@
     "dynamic-len": 40,
     "status-icons": { "playing": "\uf001", "paused": "\uf04c", "stopped": "\uf04d" }
   },
+
+  // ---------- Center ----------
 
   // Hover shows a calendar | Scroll: change month | Right: back to today
   "clock": {
@@ -46,6 +53,7 @@
     }
   },
 
+  // ---------- Right ----------
   // Modules with a dropdown have no tooltip, because it would cover the menu.
 
   // Left: Rofi sound menu | Middle: mute | Right: mixer | Scroll: volume
@@ -83,13 +91,14 @@
     "on-click-right": "kitty -e bluetoothctl"
   },
 
-  // Click: system monitor
+  // Click: system monitor (btop)
   "cpu": {
     "format": "\uf2db  {usage}%",
     "interval": 5,
     "on-click": "kitty -e btop"
   },
 
+  // Click: system monitor (btop)
   "memory": {
     "format": "\uefc5  {percentage}%",
     "interval": 5,
@@ -106,6 +115,7 @@
     "on-click": "~/.config/rofi/battery.sh"
   },
 
+  // Icons from running applications
   "tray": { "spacing": 10 },
 
   // Click: keep the screen awake (pauses the hypridle timers)

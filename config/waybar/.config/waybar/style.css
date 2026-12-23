@@ -1,5 +1,6 @@
-/* ~/.config/waybar/style.css
-   Gruvbox charcoal + amber. Change colors here, nowhere else. */
+/* Helios Waybar style.
+   Gruvbox Dark palette with amber accents. Change bar colors in the palette
+   below; only the calendar sets its own colors, in config.jsonc. */
 
 /* ---------- Palette ---------- */
 @define-color bg        #282828;
@@ -63,7 +64,7 @@ window#waybar {
     text-shadow: none;
 }
 
-/* ---------- Module pills (center + right) ---------- */
+/* ---------- Module pills (all other modules) ---------- */
 #clock,
 #battery,
 #network,
@@ -83,8 +84,8 @@ window#waybar {
 }
 
 /* ---------- Per-module touches ---------- */
+/* Slightly bolder than the other modules */
 #clock {
-    color: @fg;
     font-weight: 600;
 }
 

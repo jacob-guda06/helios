@@ -1,7 +1,8 @@
 // Helios Rofi configuration.
-// Gruvbox Dark palette with amber accents.
+// Gruvbox Dark palette with amber accents. The menu scripts in this folder
+// use this theme too, and only override sizes and positions.
 
-// Application launcher behavior
+// ---------- Behavior ----------
 configuration {
     modi: "drun,run";
     font: "JetBrainsMono Nerd Font 12";
@@ -16,7 +17,7 @@ configuration {
     me-accept-entry: "MousePrimary";
 }
 
-// Shared color palette
+// ---------- Palette ----------
 * {
     bg: #282828;
     bg-alt: #3c3836;
@@ -24,7 +25,7 @@ configuration {
     accent: #E0AF68;
 }
 
-// Main launcher window
+// ---------- Window ----------
 window {
     background-color: @bg;
     border: 2px;
@@ -33,13 +34,13 @@ window {
     width: 480px;
 }
 
-// Main content container
+// Content area inside the border
 mainbox {
     background-color: @bg;
     padding: 12px;
 }
 
-// Search input
+// ---------- Search box ----------
 inputbar {
     background-color: @bg-alt;
     border-radius: 8px;
@@ -50,8 +51,7 @@ inputbar {
 
 entry { text-color: @fg; }
 
-
-// Application list 
+// ---------- Results ----------
 listview {
     background-color: @bg;
     lines: 8;
@@ -59,7 +59,7 @@ listview {
     spacing: 4px;
 }
 
-// Normal application rows
+// Normal rows
 element normal.normal,
 element alternate.normal {
     padding: 8px;
@@ -68,22 +68,21 @@ element alternate.normal {
     border-radius: 5px;
 }
 
-// Selected application
+// Selected row
 element selected.normal {
     background-color: @accent;
     text-color: @bg;
     border-radius: 5px;
 }
 
-// Application names
+// Row text
 element-text {
     background-color: transparent;
     text-color: inherit;
 }
 
-// Application icons
+// Row icons
 element-icon {
     background-color: transparent;
     size: 28px;
 }
-

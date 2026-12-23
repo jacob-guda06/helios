@@ -1,2 +1,5 @@
+# Helios Yazi configuration.
+
 [mgr]
+# Show files whose names start with a dot
 show_hidden = true
