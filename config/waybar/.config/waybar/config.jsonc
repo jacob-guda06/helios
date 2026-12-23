@@ -51,16 +51,18 @@
     "on-click-right": "pavucontrol"
   },
 
-  // Click: network manager (text UI)
+  // Left: Rofi Wi-Fi menu | Right: network manager (text UI)
   "network": {
     "format-wifi": "\uf1eb  {essid}",
     "format-ethernet": "\uf0e8  wired",
     "format-disconnected": "\uf071  offline",
     "tooltip-format-wifi": "{ifname}  signal {signalStrength}%",
-    "on-click": "kitty -e nmtui"
+    "on-click": "~/.config/rofi/wifi.sh",
+    "on-click-right": "kitty -e nmtui"
   },
 
-  // Left: turn on/off | Right: bluetoothctl, for pairing and connecting
+  // Left: Rofi Bluetooth menu | Middle: turn on/off
+  // Right: bluetoothctl, for devices that need a pairing code
   "bluetooth": {
     "format": "\uf293",
     "format-off": "\uf294",
@@ -69,7 +71,8 @@
     "tooltip-format": "Bluetooth {status}",
     "tooltip-format-connected": "{device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}",
-    "on-click": "rfkill toggle bluetooth",
+    "on-click": "~/.config/rofi/bluetooth.sh",
+    "on-click-middle": "rfkill toggle bluetooth",
     "on-click-right": "kitty -e bluetoothctl"
   },
 

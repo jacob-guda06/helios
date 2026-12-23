@@ -29,7 +29,7 @@ Each application has its own package directory, preserving the original configur
 | mako | Notification daemon configuration |
 | mimeapps | Default application associations |
 | nvim | Neovim configuration |
-| rofi | Application launcher configuration, power menu, and clipboard history |
+| rofi | Application launcher configuration, plus power, clipboard, Wi-Fi, and Bluetooth menus |
 | waybar | Status bar configuration and styling |
 | yazi | Terminal file manager configuration and themes |
 | zed | Zed editor configuration |
