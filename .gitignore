@@ -16,3 +16,6 @@
 # Backup files
 *.bak
 *.backup
+
+# Python cache
+__pycache__/

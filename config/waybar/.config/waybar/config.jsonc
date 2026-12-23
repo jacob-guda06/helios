@@ -56,14 +56,14 @@
   // ---------- Right ----------
   // Modules with a dropdown have no tooltip, because it would cover the menu.
 
-  // Left: Rofi sound menu | Middle: mute | Right: mixer | Scroll: volume
+  // Left: sound panel | Middle: mute | Right: mixer | Scroll: volume
   "pulseaudio": {
     "format": "{icon}  {volume}%",
     "format-muted": "\uf026  muted",
     "format-icons": { "default": ["\uf026", "\uf027", "\uf028"] },
     "scroll-step": 5,
     "tooltip": false,
-    "on-click": "~/.config/rofi/volume.sh",
+    "on-click": "~/.config/rofi/volume.py",
     "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "on-click-right": "pavucontrol"
   },
