@@ -27,6 +27,7 @@ grim
 grub
 gst-plugin-pipewire
 htop
+hypridle
 hyprland
 hyprlauncher
 hyprlock
