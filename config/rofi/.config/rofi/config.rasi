@@ -9,6 +9,11 @@ configuration {
     // Display application icons
     show-icons: true;
     icon-theme: "Papirus";
+
+    // Mouse: highlight on hover, choose with a single click
+    hover-select: true;
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
 }
 
 // Shared color palette

@@ -6,7 +6,8 @@
 
 set -euo pipefail
 
-position="window { width: 280px; }"
+# Fixing the top edge keeps both steps aligned, whatever their height.
+position="window { width: 280px; location: north; anchor: north; y-offset: 40%; }"
 if [[ "${1:-}" == "--dropdown" ]]; then
     source "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/dropdown.sh"
     position="$(dropdown_theme 280)"
@@ -15,11 +16,11 @@ fi
 # Show a Rofi list using the main theme, without the search box.
 # Reads "label|icon" lines and prints the selected label.
 choose() {
-    local lines="$1"
+    local lines="$1" selected="${2:-0}"
 
     while IFS='|' read -r label icon; do
         printf '%s\0icon\x1f%s\n' "$label" "$icon"
-    done | rofi -dmenu -i -no-custom \
+    done | rofi -dmenu -i -no-custom -selected-row "$selected" \
         -theme-str "$position" \
         -theme-str "inputbar { enabled: false; } listview { lines: $lines; margin: 0; border: 0; scrollbar: false; }"
 }
@@ -39,10 +40,12 @@ if [[ "$action" == "Lock" ]]; then
     exit 0
 fi
 
-# Cancel comes first, so pressing Enter twice does nothing by accident.
-answer="$(choose 2 <<EOF
-Cancel|dialog-cancel
+# Cancel is preselected, so pressing Enter twice does nothing by accident.
+# It is second because only Lock, which skips this step, sits in the first row:
+# a double-click on any other action lands on Cancel or outside the menu.
+answer="$(choose 2 1 <<EOF
 $action now|dialog-warning
+Cancel|dialog-cancel
 EOF
 )" || exit 0
 
