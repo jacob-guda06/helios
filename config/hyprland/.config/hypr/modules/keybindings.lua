@@ -85,6 +85,6 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 -- Print: select an area and copy it to the clipboard.
 hl.bind("Print", hl.dsp.exec_cmd([[grim -g "$(slurp)" - | wl-copy]]))
 
--- SHIFT + Print: save a full screenshot in ~/Pictures.
+-- SHIFT + Print: save a full screenshot in ~/Pictures/Screenshots/<year-month>/.
 hl.bind("SHIFT + Print",
-    hl.dsp.exec_cmd([[grim ~/Pictures/$(date +%F_%H-%M-%S).png]]))
+    hl.dsp.exec_cmd([[d=~/Pictures/Screenshots/$(date +%Y-%m); mkdir -p "$d" && grim "$d/$(date +%F_%H-%M-%S).png"]]))
