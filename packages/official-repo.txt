@@ -35,6 +35,7 @@ hyprpaper
 hyprpicker
 hyprpolkitagent
 hyprshot
+hyprsunset
 imagemagick
 intel-media-driver
 intel-ucode

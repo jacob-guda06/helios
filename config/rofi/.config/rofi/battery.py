@@ -2,15 +2,18 @@
 """Helios battery panel.
 
 Opens below the Waybar battery icon. Shows battery details, a brightness
-slider, and the power plans from tlp-pd.
+slider, a night light button, and the power plans from tlp-pd.
 """
 
+import shutil
+import subprocess
 from pathlib import Path
 
 from panel import Panel, make_button, make_label, run, set_active
 from gi.repository import Gio, GLib, Gtk
 
 MINIMUM_BRIGHTNESS = 5  # Never let the slider turn the screen black
+NIGHT_LIGHT_WARMTH = 4000  # In kelvin; lower is warmer, 6000 is neutral
 
 # D-Bus service provided by tlp-pd (the same one as power-profiles-daemon).
 POWER_NAME = "org.freedesktop.UPower.PowerProfiles"
@@ -65,6 +68,11 @@ def get_brightness():
     return int(fields[3].rstrip("%")) if len(fields) > 3 else 100
 
 
+def night_light_on():
+    """Return whether the night light is on; it runs only while in use."""
+    return bool(run("pgrep", "-x", "hyprsunset"))
+
+
 def power_call(method, signature, *arguments):
     """Call the power plan service and return its unpacked reply."""
     bus = Gio.bus_get_sync(Gio.BusType.SYSTEM)
@@ -101,11 +109,21 @@ class BatteryPanel(Panel):
             5, lambda: details.set_text(battery_details()) or True
         )
 
-        # Brightness slider
+        # Brightness slider, with the night light button beside its heading
         brightness = max(MINIMUM_BRIGHTNESS, get_brightness())
         self.brightness_label = make_label("", "heading")
+        self.brightness_label.set_hexpand(True)
         self.show_brightness(brightness)
-        box.add(self.brightness_label)
+        self.night_button = make_button(
+            "\U000f0594 Night light", self.toggle_night_light
+        )
+        self.night_button.get_style_context().add_class("icon")
+        self.night_button.set_sensitive(shutil.which("hyprsunset") is not None)
+        set_active(self.night_button, night_light_on())
+        row = Gtk.Box(spacing=6)
+        row.add(self.brightness_label)
+        row.add(self.night_button)
+        box.add(row)
         self.add_slider(
             box,
             MINIMUM_BRIGHTNESS,
@@ -132,6 +150,20 @@ class BatteryPanel(Panel):
 
     def set_brightness(self, value):
         run("brightnessctl", "-q", "-c", "backlight", "set", f"{value}%")
+
+    def toggle_night_light(self):
+        """Start or stop hyprsunset, which keeps running after the panel."""
+        turn_on = not night_light_on()
+        if turn_on:
+            subprocess.Popen(
+                ["hyprsunset", "--temperature", str(NIGHT_LIGHT_WARMTH)],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+            )
+        else:
+            run("pkill", "-x", "hyprsunset")
+        set_active(self.night_button, turn_on)
 
     def show_plan(self, error=""):
         """Highlight the active plan, or explain why there is none."""
