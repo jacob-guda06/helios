@@ -41,6 +41,7 @@ Contains project documentation.
 - README.md — Project overview and introduction.
 - installation.md — Installation instructions.
 - structure.md — Repository organization.
+- images/ — Screenshots used in the README.
 
 ## packages/
 

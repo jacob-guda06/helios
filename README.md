@@ -2,6 +2,8 @@
 
 A personal Arch Linux desktop environment built around Hyprland, Gruvbox aesthetics, and reproducible configuration.
 
+![Helios desktop with Fastfetch, Neovim, and Yazi](docs/images/desktop.png)
+
 ## Overview
 
 Helios is my personal Linux setup, designed to be clean, functional, consistent, and maintainable.
@@ -24,6 +26,35 @@ The project contains my application configurations, package manifests, wallpaper
 | Editor | Neovim |
 | Theme | Gruvbox |
 | Font | JetBrainsMono Nerd Font |
+
+## Keybindings
+
+`SUPER` is the Windows key.
+
+| Keys | Action |
+|---|---|
+| `SUPER + Q` | Open the terminal (Kitty) |
+| `SUPER + E` | Open the file manager (Yazi) |
+| `SUPER + R` | Open the application launcher (Rofi) |
+| `SUPER + SHIFT + V` | Open the clipboard history |
+| `SUPER + Escape` | Open the power menu: lock, log out, reboot, shut down |
+| `SUPER + C` | Close the active window |
+| `SUPER + V` | Toggle floating for the active window |
+| `SUPER + P` | Toggle pseudotiling |
+| `SUPER + J` | Toggle the split direction |
+| `SUPER + Arrow keys` | Move focus between windows |
+| `SUPER + 1` to `0` | Switch to workspace 1 to 10 |
+| `SUPER + SHIFT + 1` to `0` | Move the active window to workspace 1 to 10 |
+| `SUPER + S` | Toggle the scratchpad workspace |
+| `SUPER + SHIFT + S` | Move the active window to the scratchpad |
+| `SUPER + Mouse wheel` | Cycle through workspaces |
+| `SUPER + Left drag` | Move a window |
+| `SUPER + Right drag` | Resize a window |
+| `Print` | Copy a selected area to the clipboard |
+| `SHIFT + Print` | Save a full screenshot to `~/Pictures/Screenshots` |
+| `SUPER + M` | Exit Hyprland immediately, without confirmation |
+
+Volume, microphone, brightness, and media keys also work. All shortcuts are defined in [keybindings.lua](config/hyprland/.config/hypr/modules/keybindings.lua).
 
 ## Repository Structure
 
