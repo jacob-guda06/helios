@@ -7,6 +7,7 @@ local terminal    = programs.terminal
 local fileManager = programs.fileManager
 local menu        = programs.menu
 local powerMenu   = programs.powerMenu
+local clipboard   = programs.clipboard
 
 -- Main modifier: SUPER (Windows key).
 local mainMod = "SUPER"
@@ -21,6 +22,7 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd(powerMenu))
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(clipboard))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 

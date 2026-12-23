@@ -6,6 +6,7 @@ local programs = {
     fileManager = "kitty -e yazi",
     menu        = "rofi -show drun",
     powerMenu   = "~/.config/rofi/powermenu.sh",
+    clipboard   = "~/.config/rofi/clipboard.sh",
 }
 
 return programs
