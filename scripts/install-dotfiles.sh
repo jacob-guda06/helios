@@ -13,6 +13,7 @@ CONFIG_DIR="$DOTFILES_DIR/config"
 # Packages managed by GNU Stow.
 PACKAGES=(
     bash
+    btop
     dolphin
     fastfetch
     git
