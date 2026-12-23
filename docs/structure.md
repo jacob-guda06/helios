@@ -9,6 +9,7 @@ This document explains how the Helios repository is organized.
     ├── docs/
     ├── packages/
     ├── scripts/
+    ├── system/
     ├── wallpapers/
     └── README.md
 
@@ -34,6 +35,12 @@ Each application has its own package directory, preserving the original configur
 | waybar | Status bar configuration and styling |
 | yazi | Terminal file manager configuration and themes |
 | zed | Zed editor configuration |
+
+## system/
+
+Contains configuration for system directories, which GNU Stow does not manage.
+
+- greetd/ — Login screen: greetd configuration and the helios-greeter script that themes tuigreet.
 
 ## docs/
 
@@ -63,6 +70,7 @@ Contains scripts for automating installation and deployment.
 |---|---|
 | install-packages.sh | Installs packages from both manifests |
 | install-dotfiles.sh | Deploys configurations using GNU Stow |
+| install-greeter.sh | Installs the login screen (optional, needs sudo) |
 | setup.sh | Runs the installation scripts in sequence |
 
 The scripts include basic checks and confirmation prompts before making changes.

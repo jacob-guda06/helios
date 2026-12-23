@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+
+# Helios login screen.
+# Started by greetd; sets the console colors, then runs tuigreet.
+# Extra arguments are passed on, so "helios-greeter --mock" shows a preview.
+
+# The Linux console has 16 colors. Redefine them as Gruvbox with amber accents.
+if [[ "$TERM" == "linux" ]]; then
+    colors=(
+        282828 fb4934 b8bb26 E0AF68 83a598 d3869b 8ec07c a89984
+        665c54 fb4934 b8bb26 fabd2f 83a598 d3869b 8ec07c ebdbb2
+    )
+    for i in "${!colors[@]}"; do
+        printf '\e]P%X%s' "$i" "${colors[i]}"
+    done
+    printf '\e[2J\e[H'
+
+    # Larger text for a 1080p screen; keep the default font if this fails.
+    setfont LatGrkCyr-12x22 2> /dev/null || true
+fi
+
+# Every line has the same width, so centering keeps the letters aligned.
+banner=' _  _ ___ _    ___ ___  ___ 
+| || | __| |  |_ _/ _ \/ __|
+| __ | _|| |__ | | (_) \__ \
+|_||_|___|____|___\___/|___/'
+
+tuigreet \
+    --cmd start-hyprland \
+    --remember \
+    --asterisks \
+    --time \
+    --time-format '%A, %d %B   %-I:%M %p' \
+    --battery \
+    --greeting "$banner" \
+    --window-padding 1 \
+    --width 60 \
+    --container-padding 2 \
+    --theme 'text=white;time=yellow;container=black;border=yellow;title=yellow;greet=yellow;prompt=white;input=white;action=gray;button=yellow' \
+    "$@" && exit 0
+
+# If an update removes one of the options above, still offer a plain login.
+exec tuigreet --cmd start-hyprland --remember --asterisks

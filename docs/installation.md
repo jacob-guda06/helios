@@ -61,6 +61,10 @@ The setup process:
 
 Both installation scripts ask for confirmation before making changes.
 
+Optionally, install the Helios login screen (greetd with tuigreet):
+
+    sudo ./scripts/install-greeter.sh
+
 ## 7. Reboot and Verify
 
 After installation, reboot if necessary and verify that the desktop environment and applications work correctly.

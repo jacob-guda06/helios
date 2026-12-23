@@ -63,6 +63,7 @@ Volume, microphone, brightness, and media keys also work. All shortcuts are defi
     ├── docs/         # Installation and project documentation
     ├── packages/     # Official repository and AUR package manifests
     ├── scripts/      # Installation and setup scripts
+    ├── system/       # Login screen configuration
     └── wallpapers/   # Wallpapers used by Helios
 
 ## Installation
