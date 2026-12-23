@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Helios power menu.
-# Shows session actions in Rofi and asks for confirmation before running one.
+# Shows session actions in Rofi and asks for confirmation before ending the session.
 
 set -euo pipefail
 
@@ -17,12 +17,19 @@ choose() {
 }
 
 # Pressing Escape makes Rofi fail, which counts as cancelling.
-action="$(choose 3 <<'EOF'
+action="$(choose 4 <<'EOF'
+Lock|system-lock-screen
 Log out|system-log-out
 Reboot|system-reboot
 Shut down|system-shutdown
 EOF
 )" || exit 0
+
+# Locking is harmless, so it needs no confirmation.
+if [[ "$action" == "Lock" ]]; then
+    pidof hyprlock >/dev/null || exec hyprlock
+    exit 0
+fi
 
 # Cancel comes first, so pressing Enter twice does nothing by accident.
 answer="$(choose 2 <<EOF

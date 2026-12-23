@@ -29,6 +29,7 @@ gst-plugin-pipewire
 htop
 hyprland
 hyprlauncher
+hyprlock
 hyprpaper
 hyprpicker
 hyprpolkitagent
