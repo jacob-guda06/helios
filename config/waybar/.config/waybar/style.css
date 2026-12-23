@@ -125,3 +125,15 @@ window#waybar {
 #custom-power:hover {
     background: alpha(@bg_hover, 0.8);
 }
+
+/* ---------- Tooltips (calendar and hover text) ---------- */
+tooltip {
+    background: @bg;
+    border: 2px solid @accent;
+    border-radius: 8px;
+}
+
+tooltip label {
+    color: @fg;
+    padding: 6px;
+}

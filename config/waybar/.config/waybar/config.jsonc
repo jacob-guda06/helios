@@ -30,7 +30,15 @@
   "clock": {
     "format": "\uf017  {:%a %d %b  %H:%M}",
     "tooltip-format": "<tt>{calendar}</tt>",
-    "calendar": { "format": { "today": "<b><u>{}</u></b>" } }
+    "calendar": {
+      "mode": "month",
+      "format": {
+        "months":   "<span color='#E0AF68'><b>{}</b></span>",
+        "weekdays": "<span color='#a89984'>{}</span>",
+        "days":     "<span color='#ebdbb2'>{}</span>",
+        "today":    "<span color='#282828' background='#E0AF68'><b>{}</b></span>"
+      }
+    }
   },
 
   // Left: mute | Right: mixer | Scroll: volume
