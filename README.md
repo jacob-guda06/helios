@@ -2,7 +2,7 @@
 
 A personal Arch Linux desktop environment built around Hyprland, Gruvbox aesthetics, and reproducible configuration.
 
-![Helios desktop with Fastfetch, Neovim, and Yazi](docs/images/desktop.png)
+![Helios desktop with a floating terminal running Fastfetch](docs/images/desktop.png)
 
 ## Overview
 
