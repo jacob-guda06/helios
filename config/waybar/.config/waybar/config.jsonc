@@ -26,7 +26,7 @@
     "status-icons": { "playing": "\uf001", "paused": "\uf04c", "stopped": "\uf04d" }
   },
 
-  // Hover shows a calendar
+  // Hover shows a calendar | Scroll: change month | Right: back to today
   "clock": {
     "format": "\uf017  {:%a %d %b  %H:%M}",
     "tooltip-format": "<tt>{calendar}</tt>",
@@ -38,16 +38,22 @@
         "days":     "<span color='#ebdbb2'>{}</span>",
         "today":    "<span color='#282828' background='#E0AF68'><b>{}</b></span>"
       }
+    },
+    "actions": {
+      "on-scroll-up": "shift_down",
+      "on-scroll-down": "shift_up",
+      "on-click-right": "shift_reset"
     }
   },
 
-  // Left: mute | Right: mixer | Scroll: volume
+  // Left: Rofi sound menu | Middle: mute | Right: mixer | Scroll: volume
   "pulseaudio": {
     "format": "{icon}  {volume}%",
     "format-muted": "\uf026  muted",
     "format-icons": { "default": ["\uf026", "\uf027", "\uf028"] },
     "scroll-step": 5,
-    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-click": "~/.config/rofi/volume.sh",
+    "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
     "on-click-right": "pavucontrol"
   },
 
@@ -89,11 +95,13 @@
     "on-click": "kitty -e btop"
   },
 
+  // Click: battery details and screen brightness
   "battery": {
     "format": "{icon}  {capacity}%",
     "format-charging": "\uf0e7  {capacity}%",
     "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
-    "states": { "warning": 30, "critical": 15 }
+    "states": { "warning": 30, "critical": 15 },
+    "on-click": "~/.config/rofi/battery.sh"
   },
 
   "tray": { "spacing": 10 },

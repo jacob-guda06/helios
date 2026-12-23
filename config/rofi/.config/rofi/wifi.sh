@@ -10,7 +10,7 @@ notify() { notify-send -a "Wi-Fi" -t 4000 "Wi-Fi" "$1" || true; }
 # Show a Rofi list and print the index of the selected row.
 choose() {
     rofi -dmenu -i -no-custom -no-show-icons -format i \
-        -theme-str 'window { width: 420px; } entry { placeholder: "Search networks"; placeholder-color: #a89984; } listview { scrollbar: false; fixed-height: false; } element { padding: 8px; }'
+        -theme-str 'window { width: 420px; } entry { placeholder: "Search networks"; placeholder-color: #a89984; } listview { border: 0; scrollbar: false; fixed-height: false; } element { padding: 8px; }'
 }
 
 ask_password() {
