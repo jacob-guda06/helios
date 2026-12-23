@@ -34,9 +34,8 @@ https://github.com/Jguer/yay
 
 Clone the repository:
 
-    git clone <YOUR-REPOSITORY-URL> ~/dotfiles
+    git clone https://github.com/jacob-guda06/helios.git ~/dotfiles
 
-Replace the placeholder with the actual Git repository URL.
 
 ## 5. Review Package Manifests
 
