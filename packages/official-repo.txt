@@ -54,6 +54,7 @@ noto-fonts-emoji
 ntfs-3g
 obsidian
 os-prober
+papirus-icon-theme
 pavucontrol
 pipewire
 pipewire-alsa
