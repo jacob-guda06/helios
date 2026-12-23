@@ -5,12 +5,16 @@
 
 set -uo pipefail
 
+# Work out the position once, so later steps open in the same place.
+source "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/dropdown.sh"
+position="$(dropdown_theme 420)"
+
 notify() { notify-send -a "Bluetooth" -t 4000 "Bluetooth" "$1" || true; }
 
 # Show a Rofi list and print the index of the selected row.
 choose() {
     rofi -dmenu -i -no-custom -no-show-icons -format i \
-        -theme-str 'window { width: 420px; } entry { placeholder: "Search devices"; placeholder-color: #a89984; } listview { border: 0; scrollbar: false; fixed-height: false; } element { padding: 8px; }'
+        -theme-str "$position" -theme-str 'entry { placeholder: "Search devices"; placeholder-color: #a89984; } listview { border: 0; scrollbar: false; fixed-height: false; } element { padding: 8px; }'
 }
 
 is_powered() { bluetoothctl show | grep -q "Powered: yes"; }

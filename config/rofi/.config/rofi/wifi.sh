@@ -5,17 +5,21 @@
 
 set -uo pipefail
 
+# Work out the position once, so later steps open in the same place.
+source "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/dropdown.sh"
+position="$(dropdown_theme 420)"
+
 notify() { notify-send -a "Wi-Fi" -t 4000 "Wi-Fi" "$1" || true; }
 
 # Show a Rofi list and print the index of the selected row.
 choose() {
     rofi -dmenu -i -no-custom -no-show-icons -format i \
-        -theme-str 'window { width: 420px; } entry { placeholder: "Search networks"; placeholder-color: #a89984; } listview { border: 0; scrollbar: false; fixed-height: false; } element { padding: 8px; }'
+        -theme-str "$position" -theme-str 'entry { placeholder: "Search networks"; placeholder-color: #a89984; } listview { border: 0; scrollbar: false; fixed-height: false; } element { padding: 8px; }'
 }
 
 ask_password() {
     rofi -dmenu -password -no-show-icons \
-        -theme-str 'window { width: 420px; } entry { placeholder: "Password"; placeholder-color: #a89984; } listview { enabled: false; }' < /dev/null
+        -theme-str "$position" -theme-str 'entry { placeholder: "Password"; placeholder-color: #a89984; } listview { enabled: false; }' < /dev/null
 }
 
 # Signal icon for a strength (0-100), with a lock for secured networks.

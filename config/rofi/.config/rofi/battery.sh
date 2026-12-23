@@ -5,10 +5,14 @@
 
 set -uo pipefail
 
+# Work out the position once, so later steps open in the same place.
+source "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/dropdown.sh"
+position="$(dropdown_theme 420)"
+
 # Show a Rofi list with a status line and print the index of the selected row.
 choose() {
     rofi -dmenu -i -no-custom -no-show-icons -format i -mesg "$1" \
-        -theme-str 'window { width: 420px; } inputbar { enabled: false; } message { background-color: #3c3836; border: 0; border-radius: 8px; padding: 10px; } textbox { background-color: transparent; text-color: #ebdbb2; } listview { border: 0; scrollbar: false; fixed-height: false; } element { padding: 8px; }'
+        -theme-str "$position" -theme-str 'inputbar { enabled: false; } message { background-color: #3c3836; border: 0; border-radius: 8px; padding: 10px; } textbox { background-color: transparent; text-color: #ebdbb2; } listview { border: 0; scrollbar: false; fixed-height: false; } element { padding: 8px; }'
 }
 
 battery=""

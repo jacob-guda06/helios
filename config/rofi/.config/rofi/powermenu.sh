@@ -2,8 +2,15 @@
 
 # Helios power menu.
 # Shows session actions in Rofi and asks for confirmation before ending the session.
+# Opens centered, or below the bar when run with --dropdown.
 
 set -euo pipefail
+
+position="window { width: 280px; }"
+if [[ "${1:-}" == "--dropdown" ]]; then
+    source "$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")/dropdown.sh"
+    position="$(dropdown_theme 280)"
+fi
 
 # Show a Rofi list using the main theme, without the search box.
 # Reads "label|icon" lines and prints the selected label.
@@ -13,7 +20,8 @@ choose() {
     while IFS='|' read -r label icon; do
         printf '%s\0icon\x1f%s\n' "$label" "$icon"
     done | rofi -dmenu -i -no-custom \
-        -theme-str "window { width: 280px; } inputbar { enabled: false; } listview { lines: $lines; margin: 0; border: 0; scrollbar: false; }"
+        -theme-str "$position" \
+        -theme-str "inputbar { enabled: false; } listview { lines: $lines; margin: 0; border: 0; scrollbar: false; }"
 }
 
 # Pressing Escape makes Rofi fail, which counts as cancelling.
