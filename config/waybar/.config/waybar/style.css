@@ -84,7 +84,7 @@ window#waybar {
 
 /* ---------- Per-module touches ---------- */
 #clock {
-    color: @yellow;
+    color: @fg;
     font-weight: 600;
 }
 
