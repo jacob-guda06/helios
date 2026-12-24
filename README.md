@@ -52,6 +52,7 @@ The project contains my application configurations, package manifests, wallpaper
 | `SUPER + Right drag` | Resize a window |
 | `Print` | Copy a selected area to the clipboard |
 | `SHIFT + Print` | Save a full screenshot to `~/Pictures/Screenshots` |
+| `SUPER + SHIFT + C` | Pick a color from the screen and copy its code |
 | `SUPER + M` | Exit Hyprland immediately, without confirmation |
 
 Volume, microphone, brightness, and media keys also work. All shortcuts are defined in [keybindings.lua](config/hyprland/.config/hypr/modules/keybindings.lua).

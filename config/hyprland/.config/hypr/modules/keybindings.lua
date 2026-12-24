@@ -92,3 +92,6 @@ hl.bind("Print", hl.dsp.exec_cmd([[grim -g "$(slurp)" - | wl-copy]]))
 -- SHIFT + Print: save a full screenshot in ~/Pictures/Screenshots/<year-month>/.
 hl.bind("SHIFT + Print",
     hl.dsp.exec_cmd([[d=~/Pictures/Screenshots/$(date +%Y-%m); mkdir -p "$d" && grim "$d/$(date +%F_%H-%M-%S).png"]]))
+
+-- Color picker: click a color to copy its hex code and show a notification.
+hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker --autocopy --notify"))
