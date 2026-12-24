@@ -5,6 +5,7 @@
 7zip
 base
 base-devel
+bash-completion
 bluez
 bluez-utils
 brightnessctl
@@ -17,6 +18,7 @@ dunst
 efibootmgr
 fastfetch
 fd
+fwupd
 fzf
 git
 github-cli
@@ -37,6 +39,7 @@ hyprpolkitagent
 hyprshot
 hyprsunset
 imagemagick
+imv
 intel-media-driver
 intel-ucode
 jdk-openjdk
@@ -49,16 +52,20 @@ linux
 linux-firmware
 ly
 mako
+man-db
 mkinitcpio
+mpv
 nano
 neovim
 networkmanager
 network-manager-applet
 noto-fonts
+noto-fonts-cjk
 noto-fonts-emoji
 ntfs-3g
 obsidian
 os-prober
+pacman-contrib
 papirus-icon-theme
 pavucontrol
 pipewire
@@ -88,6 +95,7 @@ tmux
 tree
 tree-sitter-cli
 ttf-jetbrains-mono-nerd
+udiskie
 ufw
 unzip
 uv
