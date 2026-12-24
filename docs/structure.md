@@ -26,7 +26,7 @@ Each application has its own package directory, preserving the original configur
 | dolphin | File manager configuration |
 | fastfetch | System information display |
 | git | Git identity, defaults, and GitHub credential helper |
-| hyprland | Hyprland window manager, modules, wallpaper, lock screen, idle configuration, and low battery alerts |
+| hyprland | Hyprland window manager, modules, wallpaper, lock screen, idle configuration, low battery alerts, and USB drive mounting |
 | kitty | Terminal emulator configuration |
 | mako | Notification daemon configuration |
 | mimeapps | Default application associations |
