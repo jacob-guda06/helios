@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 
-# Helios emoji picker (needs the rofi-emoji package).
-# Search by name or keyword, such as "laugh"; Enter copies the emoji.
+# Helios emoji picker (needs the rofi-emoji and wtype packages).
+# Search by name or keyword, such as "laugh"; Enter copies the emoji
+# and pastes it into the focused window.
 # Extra options are passed on to Rofi.
 
 set -euo pipefail
@@ -18,5 +19,17 @@ element-text { font: "Noto Sans, Noto Color Emoji 16"; horizontal-align: 0.5; }
 element normal.normal, element alternate.normal { background-color: transparent; }
 '
 
-exec rofi -modi emoji -show emoji -emoji-mode copy -no-show-icons \
-    -emoji-format '{emoji}' -theme-str "$theme" "$@"
+emoji="$(rofi -modi emoji -show emoji -emoji-mode stdout -no-show-icons \
+    -emoji-format '{emoji}' -theme-str "$theme" "$@")" || exit 0
+[[ -n "$emoji" ]] || exit 0
+
+printf '%s' "$emoji" | wl-copy
+sleep 0.1 # Let the window regain focus after Rofi closes
+
+# Paste instead of typing, because Chrome garbles typed emoji.
+# Kitty pastes with Ctrl+Shift+V, other apps with Ctrl+V.
+case "$(hyprctl activewindow -j | jq -r '.class // empty')" in
+    "")    ;; # No window to paste into
+    kitty) wtype -M ctrl -M shift -k v -m shift -m ctrl ;;
+    *)     wtype -M ctrl -k v -m ctrl ;;
+esac

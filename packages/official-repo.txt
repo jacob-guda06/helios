@@ -112,6 +112,7 @@ wireplumber
 wl-clipboard
 wofi
 wpa_supplicant
+wtype
 xdg-desktop-portal-hyprland
 xdg-utils
 yazi
