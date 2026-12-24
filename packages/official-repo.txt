@@ -15,7 +15,6 @@ chafa
 cliphist
 discord
 dolphin
-dunst
 efibootmgr
 fastfetch
 fd
@@ -52,7 +51,6 @@ libva-intel-driver
 libvpl
 linux
 linux-firmware
-ly
 mako
 man-db
 mkinitcpio
