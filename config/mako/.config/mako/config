@@ -37,3 +37,10 @@ max-history=20
 anchor=top-right
 layer=top
 sort=-time
+
+# Critical notifications, such as a very low battery: red border, shown above
+# fullscreen windows, and kept until dismissed
+[urgency=critical]
+border-color=#fb4934
+default-timeout=0
+layer=overlay
