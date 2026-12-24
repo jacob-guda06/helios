@@ -37,6 +37,7 @@ The project contains my application configurations, package manifests, wallpaper
 | `SUPER + E` | Open the file manager (Yazi) |
 | `SUPER + R` | Open the application launcher (Rofi) |
 | `SUPER + SHIFT + V` | Open the clipboard history |
+| `SUPER + .` | Open the emoji picker; Enter copies the emoji |
 | `SUPER + Escape` | Open the power menu: lock, log out, reboot, shut down |
 | `SUPER + C` | Close the active window |
 | `SUPER + V` | Toggle floating for the active window |

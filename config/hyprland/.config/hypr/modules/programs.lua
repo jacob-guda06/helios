@@ -7,6 +7,7 @@ local programs = {
     menu        = "rofi -show drun",
     powerMenu   = "~/.config/rofi/powermenu.sh",
     clipboard   = "~/.config/rofi/clipboard.sh",
+    emoji       = "~/.config/rofi/emoji.sh",
 }
 
 return programs

@@ -81,6 +81,7 @@ qt6ct
 qt6-wayland
 resvg
 rofi
+rofi-emoji
 rsync
 seahorse
 slurp
