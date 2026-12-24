@@ -75,5 +75,10 @@ echo
 echo "Enabling power management..."
 sudo systemctl enable --now tlp.service tlp-pd.service
 
+# paccache (from pacman-contrib) keeps the last 3 versions of each package.
+echo
+echo "Enabling weekly package cache cleanup..."
+sudo systemctl enable --now paccache.timer
+
 echo
 echo "Helios package installation complete."
