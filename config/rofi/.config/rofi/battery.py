@@ -2,7 +2,8 @@
 """Helios battery panel.
 
 Opens below the Waybar battery icon. Shows battery details, a brightness
-slider, a night light button, and the power plans from tlp-pd.
+slider, a night light button, a charge limit switch, and the power plans
+from tlp-pd.
 """
 
 import shutil
@@ -19,6 +20,9 @@ NIGHT_LIGHT_WARMTH = 4000  # In kelvin; lower is warmer, 6000 is neutral
 POWER_NAME = "org.freedesktop.UPower.PowerProfiles"
 POWER_PATH = "/org/freedesktop/UPower/PowerProfiles"
 
+# D-Bus interface of a battery in UPower, which controls the charge limit.
+UPOWER_DEVICE = "org.freedesktop.UPower.Device"
+
 # Power plans: D-Bus name, icon, and label.
 PLANS = [
     ("power-saver", "\U000f032a", "Saver"),
@@ -30,9 +34,14 @@ PLANS = [
 # ---------- System information ----------
 
 
+def find_battery():
+    """Return the battery's system folder, or None if there is none."""
+    return next(Path("/sys/class/power_supply").glob("BAT*"), None)
+
+
 def battery_details():
     """Describe the charge, remaining time, and health of the battery."""
-    battery = next(Path("/sys/class/power_supply").glob("BAT*"), None)
+    battery = find_battery()
     if battery is None:
         return "No battery found"
 
@@ -97,6 +106,39 @@ def get_plan():
         return None
 
 
+def battery_call(interface, method, parameters):
+    """Call UPower's battery object and return its unpacked reply."""
+    bus = Gio.bus_get_sync(Gio.BusType.SYSTEM)
+    reply = bus.call_sync(
+        "org.freedesktop.UPower",
+        f"/org/freedesktop/UPower/devices/battery_{find_battery().name}",
+        interface,
+        method,
+        parameters,
+        None,
+        Gio.DBusCallFlags.NONE,
+        5000,
+    )
+    return reply.unpack()
+
+
+def get_charge_limit():
+    """Return whether the charge limit is on, or None if unsupported."""
+    if find_battery() is None:
+        return None
+    try:
+        values = battery_call(
+            "org.freedesktop.DBus.Properties",
+            "GetAll",
+            GLib.Variant("(s)", (UPOWER_DEVICE,)),
+        )[0]
+    except GLib.Error:
+        return None
+    if not values.get("ChargeThresholdSupported"):
+        return None
+    return values["ChargeThresholdEnabled"]
+
+
 # ---------- Panel ----------
 
 
@@ -108,6 +150,17 @@ class BatteryPanel(Panel):
         GLib.timeout_add_seconds(
             5, lambda: details.set_text(battery_details()) or True
         )
+
+        # Charge limit, which stops charging early to slow battery wear
+        self.limit_button = make_button("", self.toggle_charge_limit)
+        self.limit_button.get_style_context().add_class("icon")
+        limit_label = make_label("\U000f12a3  Charge limit", "heading")
+        limit_label.set_hexpand(True)
+        row = Gtk.Box(spacing=6)
+        row.add(limit_label)
+        row.add(self.limit_button)
+        box.add(row)
+        self.show_charge_limit()
 
         # Brightness slider, with the night light button beside its heading
         brightness = max(MINIMUM_BRIGHTNESS, get_brightness())
@@ -144,6 +197,25 @@ class BatteryPanel(Panel):
         box.add(row)
         box.add(self.plan_note)
         self.show_plan()
+
+    def show_charge_limit(self):
+        limit = get_charge_limit()
+        text = {True: "On", False: "Off", None: "Not supported"}[limit]
+        self.limit_button.get_child().set_text(text)
+        self.limit_button.set_sensitive(limit is not None)
+        set_active(self.limit_button, bool(limit))
+
+    def toggle_charge_limit(self):
+        """Switch the limit; UPower remembers it after a reboot."""
+        try:
+            battery_call(
+                UPOWER_DEVICE,
+                "EnableChargeThreshold",
+                GLib.Variant("(b)", (not get_charge_limit(),)),
+            )
+        except GLib.Error as error:
+            print(f"Could not change the charge limit: {error.message}")
+        self.show_charge_limit()
 
     def show_brightness(self, value):
         self.brightness_label.set_text(f"\U000f00e0  Brightness {value}%")
