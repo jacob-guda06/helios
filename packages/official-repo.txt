@@ -6,6 +6,7 @@
 base
 base-devel
 bash-completion
+bat
 bluez
 bluez-utils
 brightnessctl
@@ -21,6 +22,7 @@ fd
 fwupd
 fzf
 git
+git-delta
 github-cli
 gnome-keyring
 greetd
@@ -64,6 +66,7 @@ noto-fonts-cjk
 noto-fonts-emoji
 ntfs-3g
 obsidian
+obs-studio
 os-prober
 pacman-contrib
 papirus-icon-theme

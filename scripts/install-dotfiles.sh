@@ -13,12 +13,14 @@ CONFIG_DIR="$DOTFILES_DIR/config"
 # Packages managed by GNU Stow.
 PACKAGES=(
     bash
+    bat
     btop
     dolphin
     fastfetch
     git
     hyprland
     kitty
+    lazygit
     mako
     mimeapps
     nvim

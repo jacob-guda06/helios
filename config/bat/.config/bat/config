@@ -1,0 +1,4 @@
+# Helios bat configuration (file viewer).
+
+# Match the rest of the desktop
+--theme=gruvbox-dark

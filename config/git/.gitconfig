@@ -9,6 +9,38 @@
 [init]
 	defaultBranch = main
 
+# Show changes with delta: syntax colors, line numbers, and changed words.
+[core]
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	dark = true
+	navigate = true  # n and N jump between files
+	line-numbers = true
+	syntax-theme = gruvbox-dark
+
+	# File names and line positions
+	file-style = bold "#E0AF68"
+	file-decoration-style = "#504945" ul
+	hunk-header-style = file line-number syntax
+	hunk-header-file-style = "#a89984"
+	hunk-header-line-number-style = "#a89984"
+	hunk-header-decoration-style = none
+
+	# Removed and added lines; "emph" marks the exact words that changed
+	minus-style = syntax "#442a28"
+	minus-emph-style = syntax "#7c3530"
+	plus-style = syntax "#32361f"
+	plus-emph-style = syntax "#565c22"
+
+	# Line numbers
+	line-numbers-left-style = "#504945"
+	line-numbers-right-style = "#504945"
+	line-numbers-zero-style = "#7c6f64"
+	line-numbers-minus-style = "#fb4934"
+	line-numbers-plus-style = "#b8bb26"
+
 # Sign in to GitHub through the gh command-line tool.
 # The empty helper line clears any helpers set elsewhere.
 [credential "https://github.com"]

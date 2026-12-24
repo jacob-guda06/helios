@@ -1,0 +1,6 @@
+# Helios LazyGit configuration.
+
+# Show changes with delta; its colors are in ~/.gitconfig
+git:
+  diffRenderers:
+    - command: delta --paging=never
