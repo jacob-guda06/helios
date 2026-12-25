@@ -12,9 +12,11 @@ position="$(dropdown_theme 420)"
 notify() { notify-send -a "Wi-Fi" -t 4000 "Wi-Fi" "$1" || true; }
 
 # Show a Rofi list and print the index of the selected row.
+# Extra options are passed on to Rofi.
 choose() {
     rofi -dmenu -i -no-custom -no-show-icons -format i \
-        -theme-str "$position" -theme-str 'entry { placeholder: "Search networks"; placeholder-color: #a89984; } listview { border: 0; scrollbar: false; fixed-height: false; } element { padding: 8px; }'
+        -theme-str "$position" -theme-str 'entry { placeholder: "Search networks"; placeholder-color: #a89984; } listview { border: 0; scrollbar: false; fixed-height: false; } element { padding: 8px; }' \
+        "$@"
 }
 
 ask_password() {
@@ -60,15 +62,21 @@ while true; do
     done < <(nmcli -t -f IN-USE,SIGNAL,SECURITY,SSID device wifi list --rescan "$rescan" | sort -t: -k1,1r -k2,2nr)
 
     count=${#names[@]}
-    rows+=($'\U000f0450'"  Scan again" $'\U000f0493'"  Advanced settings" $'\U000f05aa'"  Turn Wi-Fi off")
+    rows=($'\U000f05aa'"  Turn Wi-Fi off" "${rows[@]}" $'\U000f0450'"  Scan again" $'\U000f0493'"  Advanced settings")
 
-    index="$(printf '%s\n' "${rows[@]}" | choose)" || exit 0
+    # Start on the first network, so Enter does not turn Wi-Fi off by accident.
+    index="$(printf '%s\n' "${rows[@]}" | choose -selected-row 1)" || exit 0
     [[ "$index" =~ ^[0-9]+$ ]] || exit 0
+
+    if (( index == 0 )); then
+        nmcli radio wifi off && notify "Turned off"
+        exit 0
+    fi
+    index=$((index - 1)) # Networks start after the "off" row
 
     case $((index - count)) in
         0) rescan="yes"; continue ;;
         1) exec kitty -e nmtui ;;
-        2) nmcli radio wifi off && notify "Turned off"; exit 0 ;;
     esac
     break
 done
